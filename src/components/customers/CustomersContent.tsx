@@ -43,6 +43,9 @@ const CustomersContent = () => {
 
     if (activeTab === CustomerStatus.ACTIVE) {
       params.kyc_status = "validated";
+      params.is_suspended = false;
+    } else if (activeTab === CustomerStatus.SUSPENDED) {
+      params.is_suspended = true;
     } else if (
       activeTab === CustomerStatus.PENDING ||
       activeTab === CustomerStatus.REJECTED
@@ -63,24 +66,7 @@ const CustomersContent = () => {
     ICustomersResponse["items"][0] | null
   >(null);
 
-  const data = useMemo(() => {
-    return (
-      allCustomers?.items?.filter((user) => {
-        switch (activeTab) {
-          case CustomerStatus.ACTIVE:
-            return user.kycStatus === "validated" && !user.isSuspended;
-          case CustomerStatus.PENDING:
-            return user.kycStatus === "pending_validation";
-          case CustomerStatus.SUSPENDED:
-            return user.isSuspended;
-          case CustomerStatus.REJECTED:
-            return user.kycStatus === "rejected";
-          default:
-            return true;
-        }
-      }) ?? []
-    );
-  }, [allCustomers?.items, activeTab]);
+  const data = allCustomers?.items ?? [];
 
   const handleRowClick = (user: ICustomersResponse["items"][0]) => {
     setSelectedUser(user);
@@ -109,6 +95,7 @@ const CustomersContent = () => {
 
   const tableData: ICustomersResponse["items"] = data.map((item) => ({
     ...item,
+    email: item.email || "N/A",
     createdAt: formatDate(item.createdAt, true),
   }));
 

@@ -251,6 +251,7 @@ interface ICustomersParamsDto {
   page?: number;
   size?: number;
   region?: regionType;
+  is_suspended?: boolean;
 }
 
 type rewardType = "airtime" | "discount" | "cash" | "bonus" | "none";

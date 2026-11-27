@@ -771,6 +771,8 @@ export const customerTableHeader: Array<{
   accessor: keyof ICustomersResponse["items"][0];
 }> = [
   { header: "Name", accessor: "name" },
+  { header: "Phone Number", accessor: "phone" },
+  { header: "Email Address", accessor: "email" },
   { header: "Credit score", accessor: "creditScore" },
   { header: "Total Loans ", accessor: "totalLoans" },
   { header: "Joined at", accessor: "createdAt" },
