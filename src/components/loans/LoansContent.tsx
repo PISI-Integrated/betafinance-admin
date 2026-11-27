@@ -25,10 +25,32 @@ import {
 } from "@/services/loans.service";
 import TableSkeleton from "../TableSkeleton";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import {
+  cn,
+  formatCurrency,
+  formatDate,
+  formatEnumString,
+} from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { PAGE_SIZE } from "@/lib/constants/data";
+
+const loanStatusBadgeStyles: Record<string, string> = {
+  pending: "border-amber-200 bg-amber-50 text-amber-700",
+  approved: "border-blue-200 bg-blue-50 text-blue-700",
+  terms_proposed: "border-indigo-200 bg-indigo-50 text-indigo-700",
+  funded: "border-sky-200 bg-sky-50 text-sky-700",
+  active: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  repaid: "border-green-200 bg-green-50 text-green-700",
+  partial_repaid: "border-teal-200 bg-teal-50 text-teal-700",
+  defaulted: "border-red-200 bg-red-50 text-red-700",
+  rejected: "border-rose-200 bg-rose-50 text-rose-700",
+  cancelled: "border-gray-200 bg-gray-100 text-gray-600",
+};
+
+const getLoanStatusBadgeStyle = (status: string) =>
+  loanStatusBadgeStyles[status.toLowerCase().replace(/\s+/g, "_")] ??
+  "border-gray-200 bg-gray-50 text-gray-600";
 
 const LoansContent = () => {
   const router = useRouter();
@@ -38,6 +60,8 @@ const LoansContent = () => {
   // Read directly from URL params
   const activeTab = searchParams.get("tab") || LoanTabs.BETA_LOANS;
   const activeStatus = searchParams.get("status") || "all";
+  const startDate = searchParams.get("start_date") || undefined;
+  const endDate = searchParams.get("end_date") || undefined;
 
   const loanType = activeTab === LoanTabs.P2P ? "p2p" : "b2c";
 
@@ -60,8 +84,16 @@ const LoansContent = () => {
       params.region = region;
     }
 
+    if (startDate) {
+      params.start_date = startDate;
+    }
+
+    if (endDate) {
+      params.end_date = endDate;
+    }
+
     return params;
-  }, [loanType, activeStatus, page, region]);
+  }, [loanType, activeStatus, page, region, startDate, endDate]);
 
   const { allLoans, isLoansLoading, loanError } =
     useFetchAllLoansService(loanParams);
@@ -87,16 +119,13 @@ const LoansContent = () => {
         date: formatDate(loan.createdat, true),
         status: (
           <Badge
-            variant={
-              loan.status === "repaid"
-                ? "success"
-                : loan.status === "pending"
-                  ? "pending"
-                  : "outline"
-            }
-            className="capitalize"
+            variant="outline"
+            className={cn(
+              "font-medium",
+              getLoanStatusBadgeStyle(loan.status),
+            )}
           >
-            {loan.status}
+            {formatEnumString(loan.status)}
           </Badge>
         ),
       };
@@ -140,13 +169,15 @@ const LoansContent = () => {
 
   useEffect(() => {
     setPage(1);
-  }, [activeTab]);
+  }, [activeTab, startDate, endDate]);
 
   const { totalLoansAmount, isTotalLoansAmountLoading } =
     useFetchTotalLoansAmountService({
       loan_type: loanType as loanType,
       loan_status: "repaid",
       region: region !== "all" ? region : undefined,
+      start_date: startDate,
+      end_date: endDate,
     });
 
   useEffect(() => {
@@ -240,6 +271,26 @@ const LoansContent = () => {
               >
                 Repaid
               </button>
+              <button
+                className={`pb-3 text-sm font-medium transition-colors ${
+                  activeStatus === "PARTIAL_REPAID"
+                    ? "border-b-2 border-blue-600 text-blue-600"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+                onClick={() => handleStatusChange("PARTIAL_REPAID")}
+              >
+                Partial Repaid
+              </button>
+              <button
+                className={`pb-3 text-sm font-medium transition-colors ${
+                  activeStatus === "DEFAULTED"
+                    ? "border-b-2 border-blue-600 text-blue-600"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+                onClick={() => handleStatusChange("DEFAULTED")}
+              >
+                Overdue
+              </button>
             </>
           ) : (
             <>
@@ -283,6 +334,26 @@ const LoansContent = () => {
                 onClick={() => handleStatusChange("repaid")}
               >
                 Completed
+              </button>
+              <button
+                className={`pb-3 text-sm font-medium transition-colors ${
+                  activeStatus === "PARTIAL_REPAID"
+                    ? "border-b-2 border-blue-600 text-blue-600"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+                onClick={() => handleStatusChange("PARTIAL_REPAID")}
+              >
+                Partial Repaid
+              </button>
+              <button
+                className={`pb-3 text-sm font-medium transition-colors ${
+                  activeStatus === "DEFAULTED"
+                    ? "border-b-2 border-blue-600 text-blue-600"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+                onClick={() => handleStatusChange("DEFAULTED")}
+              >
+                Overdue
               </button>
             </>
           )}

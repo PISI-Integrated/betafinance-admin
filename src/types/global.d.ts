@@ -102,7 +102,9 @@ type loanStatus =
   | "funded"
   | "active"
   | "repaid"
+  | "PARTIAL_REPAID"
   | "defaulted"
+  | "DEFAULTED"
   | "rejected"
   | "cancelled";
 type kycStatus =
@@ -221,6 +223,8 @@ interface ILoansParamsDto {
   page?: number;
   size?: number;
   region?: regionType;
+  start_date?: string;
+  end_date?: string;
 }
 
 interface ILoansResponse {

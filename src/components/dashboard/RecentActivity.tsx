@@ -4,6 +4,32 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { formatActivityText } from "@/lib/utils";
+
+const getActivityStatusKey = (status: string) =>
+  status.split(".").pop()?.toLowerCase().replace(/\s+/g, "_") ?? "";
+
+const getActivityStatusVariant = (status: string) => {
+  const key = getActivityStatusKey(status);
+
+  if (
+    ["completed", "success", "repaid", "active", "approved"].includes(key)
+  ) {
+    return "success";
+  }
+
+  if (
+    ["pending", "processing", "partial_repaid", "terms_proposed"].includes(key)
+  ) {
+    return "pending";
+  }
+
+  if (["failed", "defaulted", "rejected", "cancelled"].includes(key)) {
+    return "destructive";
+  }
+
+  return "secondary";
+};
 
 interface RecentActivityProps {
   recentActivity: IRecentActivityResponse | undefined;
@@ -47,7 +73,7 @@ export function RecentActivity({
                           {activity.user.name}
                         </p>
                         <p className="text-xs text-gray-500 truncate">
-                          {activity.action}
+                          {formatActivityText(activity.action)}
                         </p>
                       </div>
                     </div>
@@ -61,17 +87,10 @@ export function RecentActivity({
                   </TableCell>
                   <TableCell className="w-[25%] text-right">
                     <Badge
-                      variant={
-                        activity.status.toLowerCase() === "completed" ||
-                        activity.status.toLowerCase() === "success"
-                          ? "success"
-                          : activity.status.toLowerCase() === "pending"
-                            ? "pending"
-                            : "secondary"
-                      }
+                      variant={getActivityStatusVariant(activity.status)}
                       className="capitalize font-medium"
                     >
-                      {activity.status}
+                      {formatActivityText(activity.status)}
                     </Badge>
                   </TableCell>
                 </TableRow>

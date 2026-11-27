@@ -82,6 +82,22 @@ export const formatEnumString = (value: string) => {
     .join(" ");
 };
 
+/**
+ * Formats activity/action strings that may contain raw enum values such as
+ * "Loan LoanStatus.PARTIAL_REPAID" -> "Loan Partial Repaid".
+ */
+export const formatActivityText = (value: string) => {
+  if (!value) return "";
+
+  return value
+    .replace(
+      /\b[A-Za-z]+(?:Status|Type|Role|Action|State)\.([A-Za-z0-9_]+)\b/gi,
+      (_match, enumValue: string) => formatEnumString(enumValue),
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
 export function normalizePayload<T extends Record<string, any> | any[]>(
   obj: T,
 ): any {

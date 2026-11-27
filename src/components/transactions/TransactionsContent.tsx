@@ -1,5 +1,5 @@
 "use client";
-import { ReactNode, useMemo, useState } from "react";
+import { ReactNode, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Card,
@@ -48,6 +48,8 @@ const TransactionsContent = () => {
   const activeTab = searchParams.get("tab") || "all";
   const typeFilter = searchParams.get("type") || "all_types";
   const statusFilter = searchParams.get("status") || "all_status";
+  const startDate = searchParams.get("start_date") || undefined;
+  const endDate = searchParams.get("end_date") || undefined;
 
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -76,8 +78,23 @@ const TransactionsContent = () => {
     if (typeFilter !== "all_types") params.type = typeFilter;
     if (statusFilter !== "all_status") params.status = statusFilter;
     if (region !== "all") params.region = region;
+    if (startDate) params.start_date = startDate;
+    if (endDate) params.end_date = endDate;
     return params as ITransactionParamsDto;
-  }, [page, debouncedSearch, activeTab, region, typeFilter, statusFilter]);
+  }, [
+    page,
+    debouncedSearch,
+    activeTab,
+    region,
+    typeFilter,
+    statusFilter,
+    startDate,
+    endDate,
+  ]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [startDate, endDate]);
 
   const { transactionData, transactionLoading } =
     useFetchAllTransactionsService(transactionParams);
@@ -88,6 +105,8 @@ const TransactionsContent = () => {
 
   const { overviewData, isOverviewLoading } = useFetchOverviewService({
     region: region != "all" ? region : undefined,
+    start_date: startDate,
+    end_date: endDate,
   });
 
   const columns: Column<TransactionRow>[] = [
