@@ -13,6 +13,8 @@ export enum CustomerStatus {
   SUSPENDED = "suspended",
   REJECTED = "rejected",
   PENDING = "pending_validation",
+  IN_PROGRESS = "in_progress",
+  NOT_STARTED = "not_started",
 }
 
 export enum MarketerTabStatus {

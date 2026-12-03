@@ -48,7 +48,9 @@ const CustomersContent = () => {
       params.is_suspended = true;
     } else if (
       activeTab === CustomerStatus.PENDING ||
-      activeTab === CustomerStatus.REJECTED
+      activeTab === CustomerStatus.REJECTED ||
+      activeTab === CustomerStatus.IN_PROGRESS ||
+      activeTab === CustomerStatus.NOT_STARTED
     ) {
       params.kyc_status = activeTab as kycStatus;
     }
@@ -123,6 +125,26 @@ const CustomersContent = () => {
             onClick={() => handleTabChange(CustomerStatus.PENDING)}
           >
             KYC Review
+          </button>
+          <button
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${
+              activeTab === CustomerStatus.IN_PROGRESS
+                ? "border-b-2 border-blue-600 text-blue-600"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+            onClick={() => handleTabChange(CustomerStatus.IN_PROGRESS)}
+          >
+            KYC In Progress
+          </button>
+          <button
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${
+              activeTab === CustomerStatus.NOT_STARTED
+                ? "border-b-2 border-blue-600 text-blue-600"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+            onClick={() => handleTabChange(CustomerStatus.NOT_STARTED)}
+          >
+            KYC Not Started
           </button>
           <button
             className={`pb-3 text-sm font-medium capitalize transition-colors ${
