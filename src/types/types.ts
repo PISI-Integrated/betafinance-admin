@@ -74,6 +74,7 @@ export interface LoanP2PRow {
   borrower: string;
   loanPeriod: string;
   date: string;
+  dueDate: string;
   status: React.ReactNode;
 }
 
@@ -84,6 +85,7 @@ export interface LoanBetaRow {
   borrower: string;
   loanPeriod: string;
   date: string;
+  dueDate: string;
   status: React.ReactNode;
 }
 

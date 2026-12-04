@@ -33,6 +33,7 @@ import {
 } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
+import { addDays } from "date-fns";
 import { PAGE_SIZE } from "@/lib/constants/data";
 
 const loanStatusBadgeStyles: Record<string, string> = {
@@ -117,6 +118,9 @@ const LoansContent = () => {
         borrower: loan.borrower,
         loanPeriod: `${loan.termdays} day(s)`,
         date: formatDate(loan.createdat, true),
+        dueDate: formatDate(
+          addDays(new Date(loan.createdat), loan.termdays).toISOString(),
+        ),
         status: (
           <Badge
             variant="outline"

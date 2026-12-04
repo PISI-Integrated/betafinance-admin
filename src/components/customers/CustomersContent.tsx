@@ -97,6 +97,7 @@ const CustomersContent = () => {
 
   const tableData: ICustomersResponse["items"] = data.map((item) => ({
     ...item,
+    name: item.name || "N/A",
     email: item.email || "N/A",
     createdAt: formatDate(item.createdAt, true),
   }));
@@ -107,61 +108,55 @@ const CustomersContent = () => {
       <div className="flex items-center justify-between border-b border-gray-200">
         <div className="flex gap-4">
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.ACTIVE
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.ACTIVE
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.ACTIVE)}
           >
             Active
           </button>
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.PENDING
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.PENDING
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.PENDING)}
           >
             KYC Review
           </button>
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.IN_PROGRESS
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.IN_PROGRESS
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.IN_PROGRESS)}
           >
             KYC In Progress
           </button>
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.NOT_STARTED
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.NOT_STARTED
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.NOT_STARTED)}
           >
             KYC Not Started
           </button>
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.REJECTED
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.REJECTED
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.REJECTED)}
           >
             KYC Rejected
           </button>
           <button
-            className={`pb-3 text-sm font-medium capitalize transition-colors ${
-              activeTab === CustomerStatus.SUSPENDED
+            className={`pb-3 text-sm font-medium capitalize transition-colors ${activeTab === CustomerStatus.SUSPENDED
                 ? "border-b-2 border-blue-600 text-blue-600"
                 : "text-gray-600 hover:text-gray-900"
-            }`}
+              }`}
             onClick={() => handleTabChange(CustomerStatus.SUSPENDED)}
           >
             Suspended
